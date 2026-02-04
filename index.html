@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tulips & Thoughts for You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS Styles --- */
+        :root {
+            /* Pink & Yellow Palette */
+            --primary-pink: #ff85a2;    /* Soft warm pink */
+            --deep-pink: #ff5c8a;       /* Darker pink for text/buttons */
+            --sunny-yellow: #fce38a;    /* Bright yellow for accents */
+            --pale-yellow: #fffdf5;     /* Background color */
+            --stem-green: #95d5b2;      /* Subtle green for tulip stems */
+            --text-color: #594a4e;      /* Brownish text for softness */
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--pale-yellow);
+            /* A subtle grid pattern */
+            background-image: 
+                linear-gradient(rgba(255, 224, 130, 0.2) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 224, 130, 0.2) 1px, transparent 1px);
+            background-size: 20px 20px;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px 20px 20px;
+        }
+
+        /* SVG Tulip Icon */
+        .header-icon {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 10px;
+            fill: var(--deep-pink);
+            stroke: var(--text-color);
+            stroke-width: 1;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.1));
+            animation: sway 3s ease-in-out infinite alternate;
+            transform-origin: bottom center;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--deep-pink);
+            font-size: 3.5rem;
+            margin: 0;
+            text-shadow: 2px 2px 0px var(--sunny-yellow);
+        }
+
+        .subtitle {
+            color: var(--text-color);
+            margin-top: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Input Section */
+        .input-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 133, 162, 0.15);
+            width: 90%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            border: 3px solid var(--sunny-yellow);
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            border: 2px solid #ffe0e9;
+            border-radius: 15px;
+            padding: 15px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            resize: none;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+            color: var(--text-color);
+        }
+
+        textarea:focus {
+            border-color: var(--primary-pink);
+            background-color: #fffbfd;
+        }
+
+        button {
+            background-color: var(--deep-pink);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.3s;
+            font-weight: 600;
+            box-shadow: 0 4px 0px #c44569; /* 3D effect */
+        }
+
+        button:hover {
+            background-color: #ff477e;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 0px 0px #c44569;
+        }
+
+        /* Thought Bubbles Area */
+        #thoughts-stream {
+            width: 90%;
+            max-width: 600px;
+            margin-top: 40px;
+            padding-bottom: 50px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .thought-wrapper {
+            display: flex;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        .thought-wrapper:nth-child(odd) { justify-content: flex-start; }
+        .thought-wrapper:nth-child(even) { justify-content: flex-end; }
+
+        .thought-bubble {
+            position: relative;
+            background: white;
+            border-radius: 20px;
+            padding: 20px 25px;
+            color: var(--text-color);
+            max-width: 80%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            font-size: 1.05rem;
+            line-height: 1.5;
+            border-left: 5px solid var(--sunny-yellow); /* Yellow accent */
+            border-right: 5px solid var(--primary-pink); /* Pink accent */
+        }
+
+        .timestamp {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.75rem;
+            color: #999;
+            text-align: right;
+            font-style: italic;
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: var(--primary-pink);
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        .delete-btn:hover { color: red; }
+
+        /* Animation Keyframes */
+        @keyframes popIn {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes sway {
+            from { transform: rotate(-5deg); }
+            to { transform: rotate(5deg); }
+        }
+
+        /* Background Floating Tulips */
+        .bg-element {
+            position: fixed;
+            font-size: 2rem;
+            z-index: -1;
+            user-select: none;
+            animation: floatUp 15s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) rotate(20deg); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="bg-container"></div>
+
+    <header>
+        <svg class="header-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 22C12 22 12 14 12 11" stroke="#88b588" stroke-width="2" stroke-linecap="round"/>
+            <path d="M12 22C12 22 8 20 6 16" stroke="#88b588" stroke-width="2" stroke-linecap="round"/>
+            <path d="M12 22C12 22 16 20 18 16" stroke="#88b588" stroke-width="2" stroke-linecap="round"/>
+            <path d="M12 13C14.5 13 17 11 17 6C17 4 15 2 12 4C9 2 7 4 7 6C7 11 9.5 13 12 13Z" fill="#ff5c8a" stroke="none"/>
+            <path d="M7 6C7 8 8 10 9 11" stroke="#ff85a2" stroke-width="1"/>
+            <path d="M17 6C17 8 16 10 15 11" stroke="#ff85a2" stroke-width="1"/>
+            <path d="M12 4V13" stroke="#ff85a2" stroke-width="1"/>
+        </svg>
+
+        <h1>Thoughts of You</h1>
+        <div class="subtitle">A garden of my thoughts 🌷</div>
+    </header>
+
+    <main class="input-container">
+        <textarea id="thoughtInput" placeholder="Plant a new thought here..."></textarea>
+        <button onclick="addThought()">Bloom Thought 🌷</button>
+    </main>
+
+    <div id="thoughts-stream">
+        </div>
+
+    <script>
+        /* --- JavaScript Logic --- */
+
+        document.addEventListener('DOMContentLoaded', loadThoughts);
+
+        function addThought() {
+            const input = document.getElementById('thoughtInput');
+            const text = input.value.trim();
+            const container = document.getElementById('thoughts-stream');
+
+            if (text === "") {
+                alert("Please write a thought first!");
+                return;
+            }
+
+            const thought = {
+                id: Date.now(),
+                text: text,
+                date: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+            };
+
+            saveToStorage(thought);
+            renderThought(thought);
+            input.value = "";
+        }
+
+        function renderThought(thought) {
+            const container = document.getElementById('thoughts-stream');
+            
+            const wrapper = document.createElement('div');
+            wrapper.className = 'thought-wrapper';
+            wrapper.id = `thought-${thought.id}`;
+
+            wrapper.innerHTML = `
+                <div class="thought-bubble">
+                    ${thought.text}
+                    <div class="timestamp">
+                        ${thought.date} 
+                        <button class="delete-btn" onclick="deleteThought(${thought.id})">✕</button>
+                    </div>
+                </div>
+            `;
+            container.prepend(wrapper);
+        }
+
+        function saveToStorage(thought) {
+            let thoughts = JSON.parse(localStorage.getItem('tulipThoughts')) || [];
+            thoughts.push(thought);
+            localStorage.setItem('tulipThoughts', JSON.stringify(thoughts));
+        }
+
+        function loadThoughts() {
+            let thoughts = JSON.parse(localStorage.getItem('tulipThoughts')) || [];
+            thoughts.forEach(thought => renderThought(thought));
+        }
+
+        function deleteThought(id) {
+            if(confirm("Pick this thought from the garden? (Delete)")) {
+                const el = document.getElementById(`thought-${id}`);
+                el.remove();
+                let thoughts = JSON.parse(localStorage.getItem('tulipThoughts')) || [];
+                thoughts = thoughts.filter(t => t.id !== id);
+                localStorage.setItem('tulipThoughts', JSON.stringify(thoughts));
+            }
+        }
+
+        // Add floating Tulips and Hearts
+        function createBackground() {
+            const bgContainer = document.getElementById('bg-container');
+            // Mixed Tulips, Yellow Hearts, Pink Hearts
+            const symbols = ['🌷', '🌷', '💛', '💗', '🌻']; 
+            
+            for(let i=0; i<15; i++) {
+                const el = document.createElement('div');
+                el.classList.add('bg-element');
+                el.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+                
+                // Random positioning
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.animationDuration = (Math.random() * 8 + 8) + 's'; // Slower, gentle float
+                el.style.fontSize = (Math.random() * 1.5 + 1.5) + 'rem';
+                
+                bgContainer.appendChild(el);
+            }
+        }
+        createBackground();
+
+    </script>
+</body>
+</html>
